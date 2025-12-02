@@ -17,9 +17,6 @@
                     <span class="logo-subtitle">Premium</span>
                 </div>
                 <nav class="nav" id="mainNav" style="display: none;">
-                    <a href="#" onclick="showMovies()">Cartelera</a>
-                    <a href="#" onclick="showProducts()">Combos</a>
-                    <a href="#" onclick="showMyTickets()" id="myTicketsLink" style="display: none;">Mis Boletos</a>
                     <a href="#" onclick="showAdminPanel()" id="adminLink" style="display: none;">Administración</a>
                 </nav>
                 <div class="auth-section">
@@ -27,8 +24,9 @@
                         <button class="btn btn-outline" onclick="showLogin()">Iniciar Sesión</button>
                         <button class="btn btn-primary" onclick="showRegister()">Registrarse</button>
                     </div>
-                    <div id="userMenu" style="display: none;">
+                    <div id="userMenu" style="display: none; gap: 1rem; align-items: center;">
                         <span id="userName"></span>
+                        <button class="btn btn-outline" onclick="showProfile()" style="margin-right: 0.5rem;">Mi Perfil</button>
                         <button class="btn btn-outline" onclick="logout()">Cerrar Sesión</button>
                     </div>
                 </div>
@@ -108,49 +106,12 @@
                 </div>
             </section>
 
-            <!-- Movies Section -->
-            <section id="moviesSection" class="content-section" style="display: none;">
-                <div class="section-header">
-                    <h2>Cartelera</h2>
-                    <button class="btn btn-primary" onclick="showAddMovie()" id="addMovieBtn" style="display: none;">Agregar Película</button>
-                </div>
-                <div id="moviesGrid" class="movies-grid"></div>
-            </section>
-
-            <!-- Products Section -->
-            <section id="productsSection" class="content-section" style="display: none;">
-                <div class="section-header">
-                    <h2>Combos y Productos</h2>
-                    <button class="btn btn-primary" onclick="showAddProduct()" id="addProductBtn" style="display: none;">Agregar Producto</button>
-                </div>
-                <div class="products-categories">
-                    <button class="category-btn active" onclick="filterProducts('all')">Todos</button>
-                    <button class="category-btn" onclick="filterProducts('combo')">Combos</button>
-                    <button class="category-btn" onclick="filterProducts('snack')">Snacks</button>
-                    <button class="category-btn" onclick="filterProducts('bebida')">Bebidas</button>
-                </div>
-                <div id="productsGrid" class="products-grid"></div>
-            </section>
-
-            <!-- Tickets Section -->
-            <section id="ticketsSection" class="content-section" style="display: none;">
-                <div class="section-header">
-                    <h2>Mis Boletos</h2>
-                </div>
-                <div id="ticketsGrid" class="tickets-grid"></div>
-            </section>
-
             <!-- Admin Panel -->
             <section id="adminSection" class="content-section" style="display: none;">
                 <div class="admin-dashboard">
                     <h2>Panel de Administración</h2>
                     <div class="admin-tabs">
-                        <button class="tab-btn active" onclick="showAdminTab('movies')">Películas</button>
-                        <button class="tab-btn" onclick="showAdminTab('theaters')">Salas</button>
-                        <button class="tab-btn" onclick="showAdminTab('showtimes')">Funciones</button>
-                        <button class="tab-btn" onclick="showAdminTab('products')">Productos</button>
-                        <button class="tab-btn" onclick="showAdminTab('users')">Usuarios</button>
-                        <button class="tab-btn" onclick="showAdminTab('reports')">Reportes</button>
+                        <button class="tab-btn active" onclick="showAdminTab('users')">Usuarios</button>
                     </div>
                     <div id="adminContent" class="admin-content"></div>
                 </div>
@@ -164,24 +125,6 @@
                 <div id="modalBody"></div>
             </div>
         </div>
-
-        <!-- Shopping Cart -->
-        <div id="cart" class="cart" style="display: none;">
-            <div class="cart-header">
-                <h3>Carrito de Compras</h3>
-                <button class="cart-close" onclick="toggleCart()">&times;</button>
-            </div>
-            <div id="cartItems" class="cart-items"></div>
-            <div class="cart-footer">
-                <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
-                <button class="btn btn-primary btn-full" onclick="checkout()">Proceder al Pago</button>
-            </div>
-        </div>
-
-        <!-- Cart Toggle Button -->
-        <button id="cartToggle" class="cart-toggle" onclick="toggleCart()" style="display: none;">
-            🛒 <span id="cartCount">0</span>
-        </button>
     </div>
 
     <script src="/static/app.js"></script>

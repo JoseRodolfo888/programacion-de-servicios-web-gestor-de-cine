@@ -145,6 +145,19 @@ body {
   border-color: var(--cinema-gold);
 }
 
+.btn-destructive {
+  background: transparent;
+  color: var(--destructive);
+  border: 1px solid var(--destructive);
+}
+
+.btn-destructive:hover {
+  background: var(--destructive);
+  color: var(--destructive-foreground); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
 .btn-full {
   width: 100%;
 }
@@ -299,7 +312,7 @@ body {
   color: var(--cinema-gold);
 }
 
-/* Movies Grid */
+/* Movies Grid 
 .movies-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -351,7 +364,7 @@ body {
   overflow: hidden;
 }
 
-/* Products */
+/* Products 
 .products-categories {
   display: flex;
   gap: 1rem;
@@ -424,7 +437,7 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Cart */
+/* Cart 
 .cart {
   position: fixed;
   top: 0;
@@ -575,7 +588,7 @@ body {
   padding: 2rem;
 }
 
-/* Tickets */
+/* Tickets 
 .tickets-grid {
   display: grid;
   gap: 1rem;
@@ -635,7 +648,7 @@ body {
   color: #ef4444;
 }
 
-/* Seat Selection */
+/* Seat Selection 
 .seat-selection {
   padding: 2rem;
   max-width: 600px;
@@ -848,7 +861,7 @@ body {
   border-bottom: none;
 }
 
-/* Trailer Player */
+/* Trailer Player 
 .trailer-player {
   padding: 1rem;
 }
@@ -858,7 +871,7 @@ body {
   height: auto;
 }
 
-/* Purchase Success */
+/* Purchase Success 
 .purchase-success {
   padding: 2rem;
   text-align: center;
@@ -890,7 +903,7 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* Movie Actions */
+/* Movie Actions 
 .movie-actions {
   display: flex;
   gap: 0.5rem;
@@ -940,7 +953,7 @@ body {
   font-size: 1rem;
 }
 
-/* Product Stock */
+/* Product Stock 
 .product-stock {
   font-size: 0.875rem;
   color: var(--muted-foreground);

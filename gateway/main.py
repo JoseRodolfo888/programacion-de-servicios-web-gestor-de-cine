@@ -18,18 +18,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configuración de servicios (cambio con los nombres de los contenedores)
+# Configuración de servicios
 SERVICES = {
-    "auth": "http://auth_service:8001",
-    "movies": "http://movies_service:8002", 
-    "theaters": "http://theaters_service:8003",
-    "products": "http://products_service:8004",
-    "tickets": "http://tickets_service:8005"
+    "auth": "http://auth_service:8001"
 }
 
 # Montar archivos estáticos
 app.mount("/static", StaticFiles(directory="static"), name="static")
-app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root():
@@ -104,32 +99,9 @@ async def forward_request(service: str, path: str, method: str, request: Request
 async def auth_proxy(path: str, request: Request):
     return await forward_request("auth", f"/{path}", request.method, request)
 
-# Rutas del servicio de películas
-@app.api_route("/api/movies/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
-async def movies_proxy(path: str, request: Request):
-    return await forward_request("movies", f"/{path}", request.method, request)
-
-# Rutas del servicio de salas y funciones
-@app.api_route("/api/theaters/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
-async def theaters_proxy(path: str, request: Request):
-    return await forward_request("theaters", f"/{path}", request.method, request)
-
-# Rutas del servicio de productos
-@app.api_route("/api/products/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
-async def products_proxy(path: str, request: Request):
-    return await forward_request("products", f"/{path}", request.method, request)
-
-# Rutas del servicio de boletos
-@app.api_route("/api/tickets/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
-async def tickets_proxy(path: str, request: Request):
-    return await forward_request("tickets", f"/{path}", request.method, request)
-
 if __name__ == "__main__":
     import uvicorn
     # Crear directorios necesarios
     os.makedirs("static", exist_ok=True)
-    os.makedirs("uploads", exist_ok=True)
-    os.makedirs("uploads/movies", exist_ok=True)
-    os.makedirs("uploads/products", exist_ok=True)
     
     uvicorn.run(app, host="0.0.0.0", port=8000)

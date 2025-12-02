@@ -100,7 +100,7 @@ async def login_user(credentials: UserLogin):
         access_token_expires = timedelta(minutes=30)
         access_token = create_access_token(
             data={
-                "sub": user['id_usuario'],
+                "sub": str(user['id_usuario']),
                 "email": user['correo'],
                 "name": user['nombre'],
                 "role": user['rol']
@@ -130,7 +130,7 @@ async def get_current_user_info(current_user: dict = Depends(get_current_user)):
     """Obtener información del usuario actual"""
     try:
         user_data = db_manager.execute_query(
-            """SELECT u.id_usuario, u.nombre, u.correo, u.edad, u.fecha_registro, r.nombre as rol
+            """SELECT u.id_usuario, u.nombre, u.correo, u.edad, u.fecha_registro, u.id_rol, r.nombre as rol
                FROM usuarios u
                JOIN roles r ON u.id_rol = r.id_rol
                WHERE u.id_usuario = %s""",
@@ -147,13 +147,13 @@ async def get_current_user_info(current_user: dict = Depends(get_current_user)):
 
 @app.get("/users", response_model=list)
 async def get_all_users(current_user: dict = Depends(get_current_user)):
-    """Obtener todos los usuarios (solo admin)"""
+    """Obtener todos los usuarios"""
     if current_user['rol'] != 'admin':
         raise HTTPException(status_code=403, detail="Acceso denegado")
     
     try:
         users = db_manager.execute_query(
-            """SELECT u.id_usuario, u.nombre, u.correo, u.edad, u.fecha_registro, r.nombre as rol
+            """SELECT u.id_usuario, u.nombre, u.correo, u.edad, u.fecha_registro, u.id_rol, r.nombre as rol
                FROM usuarios u
                JOIN roles r ON u.id_rol = r.id_rol
                ORDER BY u.fecha_registro DESC"""
@@ -167,7 +167,7 @@ async def get_all_users(current_user: dict = Depends(get_current_user)):
 
 @app.put("/users/{user_id}/role")
 async def update_user_role(user_id: int, new_role: str, current_user: dict = Depends(get_current_user)):
-    """Actualizar rol de usuario (solo admin)"""
+    """Actualizar rol de usuario"""
     if current_user['rol'] != 'admin':
         raise HTTPException(status_code=403, detail="Acceso denegado")
     
@@ -202,7 +202,7 @@ async def update_user_role(user_id: int, new_role: str, current_user: dict = Dep
 
 @app.delete("/users/{user_id}")
 async def delete_user(user_id: int, current_user: dict = Depends(get_current_user)):
-    """Eliminar usuario (solo admin)"""
+    """Eliminar usuario"""
     if current_user['rol'] != 'admin':
         raise HTTPException(status_code=403, detail="Acceso denegado")
     
